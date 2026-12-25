@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Lugares</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12304a;--sky:#8fd3f7;--hill:#5fae57;--hill2:#8ccb6a;--sun:#ffd23f;--on:#12304a}
+.night{--sky:#152a5c;--hill:#1f4a4c;--hill2:#2d6259;--sun:#f4ecc8;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:700 26px/1.3 "Atkinson Hyperlegible",Verdana,sans-serif;display:flex;flex-direction:column}
+header{position:relative;overflow:hidden;background:var(--sky);color:var(--on);flex:1 0 auto;min-height:44%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px max(5vw,18px) 90px}
+header>div,#clock{position:relative;z-index:1}
+#clock{width:min(40vw,38vh,340px);flex:none}
+#hi{margin:0;font-size:clamp(24px,4.1vw,38px)}
+#dig{font-size:clamp(58px,13vw,136px);line-height:1;margin:.08em 0;font-variant-numeric:tabular-nums}
+#say{margin:0;font-size:clamp(24px,4.1vw,38px);line-height:1.2}
+#day{margin:.4em 0 0;font-size:clamp(26px,4.6vw,46px);line-height:1.15}
+.in header{flex:none;min-height:0;padding-block:12px 26px;align-items:center}
+.in #hi,.in #say{display:none}.in #dig{font-size:clamp(46px,8.4vw,72px)}.in #day{margin:0;font-size:clamp(22px,3.6vw,31px)}
+.in #clock{width:92px}
+main{padding:18px max(4vw,16px) 24px;width:100%;max-width:1100px;margin:auto}
+.in main{flex:1;margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:22px;background:#ffd23f;padding:12px 10px;min-height:72px;font-size:clamp(26px,4.3vw,38px);line-height:1.15;}
+button:focus-visible{outline:5px solid #12304a;outline-offset:3px}
+button:active{transform:scale(.98)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fija .gone{display:block;visibility:hidden}.fija .two:has(.gone){grid-template-columns:repeat(2,minmax(0,1fr))}
+.none{background:#e3eef5;width:100%}
+.q{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;text-wrap:balance}
+.msg{margin:0;font-size:clamp(29px,4.8vw,46px);text-wrap:balance}
+.q .two{width:100%}.two button{min-height:104px}.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three button{padding-inline:6px}
+.ok{background:#1d7a3e!important;color:#fff}
+.gone{display:none}.two:has(.gone){grid-template-columns:minmax(0,1fr)}
+.in:not(.tm) header{padding-bottom:12px}.tm header{min-height:42%;align-items:flex-start}.tm #clock{width:min(30vw,170px)}
+.dish{background:#fff1c9}.dish svg{display:block;width:100%;height:clamp(110px,24vh,230px)}
+.big{width:100%;height:clamp(150px,32vh,320px)}
+.ring{width:min(76vw,38vh,380px)}
+nav{display:flex;gap:8px;padding-top:18px}nav button{flex:1 1 auto;padding-inline:8px;min-height:60px;font-size:clamp(22px,3.4vw,29px);background:#e3eef5}
+nav .next{background:#12304a;color:#fff}
+@media(orientation:landscape) and (max-height:820px){.none{min-height:60px}.big{height:26vh}.q{gap:12px}.row{flex-direction:row}.row>*{flex:1}.row>.ring{flex:none}header{min-height:44%}body:not(.in) header{padding:16px 5vw 56px}body:not(.in) #land{width:132%}body:not(.in) #clock{width:32vh}}
+@media(max-width:600px){body:not(.in) header{padding-bottom:70px}nav{padding-top:10px}main{padding-block:12px 14px}}
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;touch-action:none}body *{touch-action:inherit}
+html.largo,.largo body{touch-action:pan-y}
+header,button *{pointer-events:none}
+@media(orientation:landscape) and (max-height:480px){.in header{padding-block:4px}.in:not(.tm) header{padding-bottom:4px}.in #dig{font-size:36px;margin:0}.in header>div{display:flex;align-items:baseline;gap:18px}.in #day{font-size:23px}.in #clock{width:50px}.tm header{min-height:36%}.tm header>div{display:block}.tm #clock{width:92px}
+main{padding:6px max(4vw,16px) 8px}nav{padding-top:6px}nav button{min-height:46px;font-size:23px;padding-block:4px}.q{gap:8px}h1{font-size:33px}.msg{font-size:28px}.two button{min-height:64px;font-size:27px;padding-block:6px}.dish svg{height:22vh}.none{min-height:46px;font-size:25px;padding-block:4px}.big{height:34vh}.ring{width:min(40vw,54vh)}}
+</style></head><body class="in">
+<header>
+<div><div id="dig"></div><p id="day"></p></div>
+<svg id="clock" viewBox="-100 -100 200 200" role="img" aria-label="Reloj"></svg>
+</header>
+<main id="m"></main>
+<script>{
+const $=i=>document.getElementById(i),B=document.body;
+const svg=(s,c='',v='0 0 200 140')=>`<svg class="${c}" viewBox="${v}" aria-hidden="true">${s}</svg>`;
+const scene=(sky,s)=>`<clipPath id="cp"><rect width="200" height="140" rx="14"/></clipPath><g clip-path="url(#cp)"><path d="M0 0h200v140H0z" fill="${sky}"/>${s}</g>`;
+const win=(xs,y,w,h,c)=>xs.map(x=>`<path d="M${x} ${y+h}v-${h-w/2}a${w/2} ${w/2} 0 0 1 ${w} 0v${h-w/2}z" fill="${c}"/>`).join('');
+const tree=(x,y,k,c='#3f8f45')=>`<path d="M${x-2} ${y}h4v${14*k}h-4z" fill="#7a4a24"/><circle cx="${x}" cy="${y-6*k}" r="${12*k}" fill="${c}"/>`;
+const D={
+paris:['París',scene('#f9c6b4','<circle cx="150" cy="40" r="16" fill="#fff0c4"/><path d="M0 104V84h22v-8h20v10h22v18zM136 104V82h20v-8h22v10h22v20z" fill="#dba594"/><path d="M0 102h200v38H0z" fill="#6aa84f"/><path d="M98 8h4l4 34 8 36 20 42h-20q-14-26-28 0H66l20-42 8-36z" fill="#6b4a3a"/><path d="M102 8l4 34 8 36 20 42h-10l-18-42-6-36z" fill="#4e3428"/><path d="M90 50h20v5H90zM82 78h36v6H82z" fill="#3b261d"/><path d="M96 58h8l3 17H93z" fill="#f9c6b4"/>'+tree(32,112,1.1)+tree(168,112,1.1)),'¿Subimos a la torre?'],
+sanse:['San Sebastián',scene('#a5dcf7','<path d="M0 74V52q18-24 40-14 16 12 22 36zM200 74V44q-20-20-42-6-14 14-18 36z" fill="#3f8f45"/><path d="M164 36V24h10v12z" fill="#efe3c8"/><path d="M0 70h200v50H0z" fill="#2f8fc0"/><path d="M74 74q26-34 54 0z" fill="#57a84f"/><path d="M104 74q8-20 24 0z" fill="#3f8f45"/><path d="M0 98q100-34 200 0v42H0z" fill="#fff"/><path d="M0 104q100-34 200 0v36H0z" fill="#f6dc9c"/><path d="M0 116h200M0 136h200" stroke="#fff" stroke-width="5"/>'+[14,48,82,116,150,184].map(x=>`<circle cx="${x}" cy="126" r="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M${x+17} 114v26" stroke="#fff" stroke-width="5"/>`).join('')),'¿Vamos a La Concha?'],
+playa:['La playa',scene('#8fd3f7','<circle cx="36" cy="30" r="17" fill="#ffd23f"/><path d="M0 62h200v40H0z" fill="#2f8fc0"/><path d="M150 60h34l-6 10h-24zM166 58V30l16 26z" fill="#fff"/><path d="M0 92q50-14 100 0t100 0v48H0z" fill="#fff"/><path d="M0 98q50-14 100 0t100 0v42H0z" fill="#f6dc9c"/><path d="M92 50l12 78" stroke="#8a5a2b" stroke-width="5"/><path d="M40 72q14-42 52-42 34 0 58 26z" fill="#d8432b"/><path d="M66 67q4-28 26-37 22 8 32 29z" fill="#fff"/><path d="M116 124l48-6 6 10-52 6z" fill="#3b7dd8"/>'),'¿Nos bañamos?'],
+monte:['La montaña',scene('#a5dcf7','<circle cx="166" cy="28" r="14" fill="#ffd23f"/><path d="M-10 110L58 24l60 86z" fill="#7487a0"/><path d="M58 24l60 86H70z" fill="#5c6e87"/><path d="M58 24L36 52l12-4 8 8 10-8 14 6z" fill="#fff"/><path d="M76 110l58-66 76 66z" fill="#8b9cb2"/><path d="M134 44l76 66h-60z" fill="#7487a0"/><path d="M134 44l-18 21 10-2 8 7 10-6 12 2z" fill="#fff"/><path d="M0 104q90-22 200 0v36H0z" fill="#6bb35a"/>'+[[24,96],[46,102],[150,98],[176,104]].map(([x,y])=>`<path d="M${x} ${y-26}l14 40h-28z" fill="#2f7a45"/>`).join('')),'¿Llevamos bocadillo?'],
+madrid:['Madrid',scene('#8fd3f7','<path d="M0 116h200v24H0z" fill="#b9c4cc"/><path d="M22 52h156v64H22z" fill="#eadfc9"/><path d="M16 46h168v9H16z" fill="#cbb995"/><path d="M72 26h56v20H72z" fill="#eadfc9"/><path d="M66 27l34-15 34 15z" fill="#cbb995"/>'+win([64,91,118],70,18,46,'#5b7d92')+'<path d="M32 78h18v38H32zM150 78h18v38h-18z" fill="#5b7d92"/><path d="M0 128q20-16 40 0t40 0 40 0 40 0 40 0v12H0z" fill="#d8432b"/>'),'¿Vamos al Retiro?'],
+sevilla:['Sevilla',scene('#8fd3f7','<circle cx="36" cy="32" r="17" fill="#ffd23f"/><path d="M0 92h200v48H0z" fill="#fff4dc"/><path d="M0 88h200v8H0z" fill="#d9772f"/><path d="M82 48h38v92H82z" fill="#e2a860"/><path d="M108 48h12v92h-12z" fill="#c78a43"/><path d="M78 44h46v6H78zM88 28h26v16H88zM94 16h14v12H94z" fill="#edc487"/><path d="M101 4v12" stroke="#8a5a2b" stroke-width="3"/>'+win([92,102],58,7,16,'#7a4a24')+win([92,102],84,7,16,'#7a4a24')+win([97],31,8,13,'#7a4a24')+tree(34,114,1.5)+tree(162,114,1.5)+[[28,100],[40,108],[156,102],[168,108]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f98b1c"/>`).join('')),'¿Bailamos?'],
+barna:['Barcelona',scene('#a5dcf7','<path d="M0 112h200v28H0z" fill="#6aa84f"/><path d="M52 78h96v44H52z" fill="#cfa671"/>'+[[60,38],[82,16],[106,16],[128,38]].map(([x,y])=>`<path d="M${x-6} 122V${y+44}q0-30 9-${40}q9 10 9 40V122z" fill="#dcb782"/><path d="M${x+3} ${y+4}q9 10 9 40V122h-6z" fill="#bd915a"/><circle cx="${x+3}" cy="${y+3}" r="4" fill="#d8432b"/><path d="M${x+1} ${y+34}v34" stroke="#7a532b" stroke-width="3" stroke-dasharray="5 4"/>`).join('')+win([92],96,16,26,'#7a532b')+tree(24,116,1.4)+tree(176,116,1.4)),'¿Damos un paseo?'],
+granada:['Granada',scene('#a5dcf7','<path d="M0 76l34-34 26 18 40-38 42 38 26-14 32 30v30H0z" fill="#9fb2c8"/><path d="M34 42L20 56l16-3 12 5zM100 22L80 41l14-3 8 6 8-6 12 4zM168 46l-12 7 14 2 10 3z" fill="#fff"/><path d="M14 78h172v36H14z" fill="#c96f43"/><path d="M40 60h28v54H40zM92 50h38v64H92zM150 64h26v50h-26z" fill="#dc875a"/><path d="M58 60h10v54H58zM118 50h12v64h-12zM167 64h9v50h-9z" fill="#b45d34"/>'+[40,50,60,92,102,112,122,150,160,170].map(x=>`<path d="M${x} ${x<70?54:x<131?44:58}h6v7h-6z" fill="#dc875a"/>`).join('')+win([99,108],66,7,15,'#5e2d18')+win([48],74,8,15,'#5e2d18')+'<path d="M0 112q30-16 60-4t60 0 80 0v32H0z" fill="#3f8f45"/>'),'¿Vamos de tapas?'],
+pueblo:['El pueblo',scene('#8fd3f7','<path d="M0 92q100-34 200 0v48H0z" fill="#8ccb6a"/><path d="M88 44h26v70H88z" fill="#efe3c8"/><path d="M84 46l17-26 17 26z" fill="#d8632b"/>'+win([96],54,10,16,'#7a4a24')+[[20,82],[58,90],[118,86],[150,94]].map(([x,y])=>`<path d="M${x} ${y}h36v34h-36z" fill="#fff"/><path d="M${x-5} ${y+2}l23-17 23 17z" fill="#d8632b"/><path d="M${x+6} ${y+14}h9v20h-9z" fill="#8a4b22"/><path d="M${x+22} ${y+10}h8v9h-8z" fill="#5b9fc6"/>`).join('')+'<path d="M0 124q100-12 200 0v16H0z" fill="#5fae57"/>'),'¿Vamos a la plaza?'],
+parque:['El parque',scene('#a5dcf7','<path d="M0 84h200v56H0z" fill="#8ccb6a"/><path d="M80 140q10-34 26-56h12q0 30 26 56z" fill="#f0dcae"/>'+tree(36,74,2.6)+tree(172,74,2.2,'#57a84f')+'<path d="M20 100h58v6H20zM20 110h58v7H20z" fill="#a9652f"/><path d="M27 100v30M71 100v30" stroke="#5e3417" stroke-width="5"/>'+[[160,120,'#d8432b'],[174,128,'#ffd23f'],[186,118,'#f58ca4'],[150,132,'#ffd23f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')),'¿Vemos los patos?']};
+const L=[['paris','sanse'],['playa','monte'],['madrid','sevilla'],['pueblo','parque'],['barna','granada']],x=['¿Dónde vamos?','¡Qué bonito!','Otro','¿Adónde vamos?'];
+let s={i:0,k:'',w:'sol'},said='',fr='';
+function tick(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),t=h+m/60;
+ const c=Math.cos(2*Math.PI*((d-new Date(d.getFullYear(),0,1))/864e5-172)/365),night=t<7.7-.9*c||t>19.8+2*c;
+ B.classList.toggle('night',night);
+ $('dig').textContent=h+':'+String(m).padStart(2,'0');
+ $('day').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+ let o='<g>'+Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M-9-80L0-99 9-80z" fill="var(--sun)"/>`).join('')+'</g><circle r="82" fill="var(--sun)"/><circle r="71" fill="#fff"/>';
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;o+=`<text x="${57*Math.sin(a)}" y="${6-57*Math.cos(a)}" text-anchor="middle" font-size="18" fill="#12304a">${i}</text>`}
+ o+=`<g stroke-linecap="round"><path d="M0 0V-32" stroke="#12304a" stroke-width="8" transform="rotate(${t%12*30})"/><path d="M0 0V-47" stroke="#d8432b" stroke-width="5" transform="rotate(${m*6})"/></g><circle r="6" fill="#12304a"/>`;
+ $('clock').innerHTML=o;}
+const btn=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
+const voice='speechSynthesis'in window;
+const nav=(a,t)=>`<nav>${btn('home','Inicio')}${voice?btn('voz','Escuchar'):''}${a?btn(a,t,'next'):''}</nav>`;
+function draw(){tick();let h='';fr='';
+const p=L[s.i%L.length];
+  if(!s.k){said=x[0]+' ¿'+D[p[0]][0]+', o '+D[p[1]][0]+'?';h=`<div class="q"><h1>${x[0]}</h1><div class="two">${p.map(k=>btn('d-'+k,svg(D[k][1])+D[k][0],'dish')).join('')}</div>${btn('d-no','Ninguno','none')}</div>`+nav()}
+  else if(s.k=='no'){said='¡Pues ninguno! '+x[3];h=`<div class="q"><h1>¡Pues ninguno!</h1><p class="msg">${x[3]}</p></div>`+nav('next',x[2])}
+  else{const d=D[s.k];said=d[0]+'. '+d[2];h=`<div class="q">${svg(d[1],'big')}<h1>${d[0]}</h1><p class="msg">${d[2]}</p></div>`+nav('next',x[2])}
+ $('m').innerHTML=h;fit()}
+function hush(){if(voice)speechSynthesis.cancel()}
+// Solo responden los botones: ni menús, ni selección, ni zoom, ni arrastres.
+for(const n of['contextmenu','selectstart','dragstart','gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(!e.target.closest?.('button')&&!R0.classList.contains('largo'))e.preventDefault()},{passive:false});
+const R0=document.documentElement,fit=()=>R0.classList.toggle('largo',R0.scrollHeight>innerHeight+2);
+addEventListener('resize',fit);
+// Se actúa al levantar el dedo, aunque la pulsación sea larga; se ignoran los toques dobles por temblor.
+let last=0;
+const near=e=>{const b=e.target.closest?.('button');if(!b||performance.now()-last<450)return;last=performance.now();act(b)};
+$('m').addEventListener('pointerup',e=>{if(e.button<1)near(e)});
+$('m').addEventListener('click',e=>{if(!e.detail&&!e.pointerType)near(e)});
+const act=b=>{if(!b.dataset.a)return;const[a,x]=b.dataset.a.split('-');hush();
+ if(a=='voz'){for(const[x,l]of[[said.replace(/…/g,''),'es-ES'],[fr,'fr-FR']])if(x){const u=new SpeechSynthesisUtterance(x);u.lang=l;u.rate=.8;speechSynthesis.speak(u)}return}
+ if(a=='home'){location.href='index.html';return}
+ if(a=='d')s.k=x;
+ if(a=='next'){s.i++;s.k=''}
+ draw();scrollTo(0,0)};
+draw();setInterval(tick,5000);
+}</script></body></html>
