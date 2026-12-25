@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Recuerdos de París · Doux Français</title>
+    <!-- Tailwind CSS para diseño responsivo y fluido -->
+    <style>
+*{box-sizing:border-box;margin:0;border:0 solid}
+body{line-height:1.5}button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}
+header{background:#faf3e8fa;border-bottom:4px solid #dfcfaf;box-shadow:0 2px 6px #0001;padding:10px 12px}
+.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.top-0{top:0}.left-0{left:0}.right-0{right:0}.z-10{z-index:10}.z-50{z-index:50}
+.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-start{justify-content:flex-start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr)}.hidden{display:none}.pointer-events-none{pointer-events:none}.overflow-y-auto{overflow-y:auto}
+.w-full{width:100%}.h-full{height:100%}.w-16{width:4rem}.h-20{height:5rem}.mx-auto{margin-inline:auto}.my-auto{margin-block:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}
+.text-center{text-align:center}.text-left{text-align:left}.font-bold{font-weight:bold}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.opacity-95{opacity:.95}
+[class~="gap-1"]{gap:0.25rem}
+[class~="gap-2"]{gap:0.5rem}
+[class~="gap-3"]{gap:0.75rem}
+[class~="gap-4"]{gap:1.0rem}
+[class~="gap-5"]{gap:1.25rem}
+[class~="grid-cols-1"]{grid-template-columns:repeat(1,minmax(0,1fr))}
+[class~="max-w-2xl"]{max-width:40rem}
+[class~="max-w-3xl"]{max-width:44rem}
+[class~="max-w-4xl"]{max-width:48rem}
+[class~="max-w-5xl"]{max-width:52rem}
+[class~="max-w-6xl"]{max-width:56rem}
+[class~="min-h-[190px]"]{min-height:190px}
+[class~="min-h-[250px]"]{min-height:250px}
+[class~="min-h-[82px]"]{min-height:82px}
+[class~="p-5"]{padding:1.25rem}
+[class~="p-6"]{padding:1.5rem}
+[class~="pb-6"]{padding-bottom:1.5rem}
+[class~="pb-8"]{padding-bottom:2.0rem}
+[class~="px-3"]{padding-inline:0.75rem}
+[class~="px-4"]{padding-inline:1.0rem}
+[class~="px-6"]{padding-inline:1.5rem}
+[class~="px-8"]{padding-inline:2.0rem}
+[class~="py-2"]{padding-block:0.5rem}
+[class~="py-3"]{padding-block:0.75rem}
+[class~="py-5"]{padding-block:1.25rem}
+[class~="text-2xl"]{font-size:1.5rem;line-height:1.2}
+[class~="text-3xl"]{font-size:1.875rem;line-height:1.2}
+[class~="text-4xl"]{font-size:2.25rem;line-height:1.2}
+[class~="text-6xl"]{font-size:3.75rem;line-height:1.2}
+[class~="text-7xl"]{font-size:4.5rem;line-height:1.2}
+[class~="text-[#2B2420]"]{color:#2B2420}
+[class~="text-[#2C3E50]"]{color:#2C3E50}
+[class~="text-[#5F7F67]"]{color:#5F7F67}
+[class~="text-[#8B3A4A]"]{color:#8B3A4A}
+[class~="text-[#C9A24B]"]{color:#C9A24B}
+[class~="text-base"]{font-size:1.0rem;line-height:1.2}
+[class~="text-lg"]{font-size:1.125rem;line-height:1.2}
+[class~="text-sm"]{font-size:0.875rem;line-height:1.2}
+[class~="text-xl"]{font-size:1.25rem;line-height:1.2}
+@media(min-width:640px){
+[class~="sm:gap-3"]{gap:0.75rem}
+[class~="sm:gap-5"]{gap:1.25rem}
+[class~="sm:gap-6"]{gap:1.5rem}
+[class~="sm:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+[class~="sm:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+[class~="sm:h-24"]{height:6rem}
+[class~="sm:inline"]{display:inline}
+[class~="sm:min-h-[220px]"]{min-height:220px}
+[class~="sm:p-7"]{padding:1.75rem}
+[class~="sm:p-8"]{padding:2.0rem}
+[class~="sm:text-2xl"]{font-size:1.5rem;line-height:1.2}
+[class~="sm:text-3xl"]{font-size:1.875rem;line-height:1.2}
+[class~="sm:text-4xl"]{font-size:2.25rem;line-height:1.2}
+[class~="sm:text-5xl"]{font-size:3.0rem;line-height:1.2}
+[class~="sm:text-6xl"]{font-size:3.75rem;line-height:1.2}
+[class~="sm:text-7xl"]{font-size:4.5rem;line-height:1.2}
+[class~="sm:text-8xl"]{font-size:6.0rem;line-height:1.2}
+[class~="sm:text-base"]{font-size:1.0rem;line-height:1.2}
+[class~="sm:text-lg"]{font-size:1.125rem;line-height:1.2}
+[class~="sm:text-xl"]{font-size:1.25rem;line-height:1.2}
+[class~="sm:w-20"]{width:5rem}
+}
+@media(min-width:1024px){
+[class~="lg:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+    <style>
+        /* Paleta de postal parisina cálida */
+        :root {
+            --crema: #FAF3E8;
+            --crema-tarjeta: #FFFDF8;
+            --crema-borde: #DFCFAF;
+            --azul-noche: #2C3E50;
+            --azul-profundo: #1F2D3B;
+            --burdeos: #8B3A4A;
+            --burdeos-claro: #A44B5D;
+            --dorado: #C9A24B;
+            --dorado-brillo: #F3D992;
+            --salvia: #5F7F67;
+            --salvia-claro: #73967C;
+            --texto-oscuro: #2B2420;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--crema);
+            color: var(--texto-oscuro);
+            touch-action: manipulation;
+        }
+
+        .font-ui {
+            font-family: 'Verdana', 'Arial', sans-serif;
+        }
+
+        /* =========================================================
+           DECORACIÓN AMBIENTAL SUTIL (ESTRELLAS Y PÉTALOS LENTOS)
+           ========================================================= */
+        #capa-ambiente {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particula-ambiente {
+            position: absolute;
+            top: -8%;
+            pointer-events: none;
+            animation: flotarLento linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes flotarLento {
+            0% { transform: translateY(-6vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.48; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(112vh) translateX(30px) rotate(180deg); opacity: 0; }
+        }
+
+        /* =========================================================
+           BOTONES GIGANTES Y ACCESIBLES (ALTO CONTRASTE)
+           ========================================================= */
+        .btn-paris {
+            min-height: 60px;
+            border-radius: 22px;
+            font-family: 'Verdana', 'Arial', sans-serif;
+            font-weight: 700;
+            border: 3px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 5px 0 rgba(44, 62, 80, 0.2), 0 10px 20px rgba(44, 62, 80, 0.14);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-paris:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 2px 0 rgba(44, 62, 80, 0.2), 0 4px 10px rgba(44, 62, 80, 0.12);
+        }
+
+        .btn-burdeos {
+            background: linear-gradient(180deg, var(--burdeos-claro) 0%, var(--burdeos) 100%);
+            color: #FFFDF8;
+        }
+
+        .btn-azul {
+            background: linear-gradient(180deg, #3C536B 0%, var(--azul-noche) 100%);
+            color: #FAF3E8;
+        }
+
+        .btn-dorado {
+            background: linear-gradient(180deg, #E2BE69 0%, var(--dorado) 100%);
+            color: #2A1F0A;
+            border-color: #FFF1C9;
+        }
+
+        .btn-salvia {
+            background: linear-gradient(180deg, var(--salvia-claro) 0%, var(--salvia) 100%);
+            color: #FFFDF8;
+        }
+
+        .btn-crema {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F1E5CE 100%);
+            color: var(--azul-noche);
+            border-color: var(--crema-borde);
+        }
+
+        /* Selector de melodías elegante */
+        .select-melodia {
+            min-height: 54px;
+            border-radius: 18px;
+            border: 3px solid var(--crema-borde);
+            background-color: #FFFDF8;
+            color: var(--azul-noche);
+            font-family: 'Verdana', 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 6px 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(44, 62, 80, 0.12);
+        }
+
+        /* =========================================================
+           TARJETAS ESTILO POSTAL PARISINA
+           ========================================================= */
+        .postal-tarjeta {
+            background: linear-gradient(180deg, #FFFDF8 0%, #F6EBD7 100%);
+            color: var(--texto-oscuro);
+            border: 4px solid var(--crema-borde);
+            border-radius: 26px;
+            box-shadow: 0 7px 0 rgba(44, 62, 80, 0.14), 0 12px 24px rgba(44, 62, 80, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+            cursor: pointer;
+        }
+
+        .postal-tarjeta:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes reboteSuave {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.06); }
+            70% { transform: scale(0.99); }
+            100% { transform: scale(1); }
+        }
+
+        .tarjeta-activa {
+            animation: reboteSuave 0.55s ease;
+            border-color: var(--dorado) !important;
+            box-shadow: 0 0 28px rgba(201, 162, 75, 0.7), 0 10px 24px rgba(44, 62, 80, 0.16) !important;
+        }
+
+        @keyframes pulsoGuiaDorada {
+            0%, 100% {
+                border-color: var(--dorado);
+                box-shadow: 0 0 14px 4px rgba(201, 162, 75, 0.55), 0 7px 0 rgba(44, 62, 80, 0.14);
+                transform: scale(1);
+            }
+            50% {
+                border-color: #FFE49E;
+                box-shadow: 0 0 34px 12px rgba(201, 162, 75, 0.95), 0 7px 0 rgba(44, 62, 80, 0.14);
+                transform: scale(1.04);
+            }
+        }
+
+        .guia-dorada {
+            animation: pulsoGuiaDorada 1.3s ease-in-out infinite;
+        }
+
+        .opcion-atenuada {
+            opacity: 0.45;
+            filter: grayscale(35%);
+        }
+
+        /* Pestañas de categorías */
+        .pestana-cat {
+            font-family: 'Verdana', 'Arial', sans-serif;
+            font-weight: 700;
+            border-radius: 20px;
+            border: 3px solid var(--crema-borde);
+            background: #FFFDF8;
+            color: var(--azul-noche);
+            padding: 12px 20px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pestana-cat.activa {
+            background: linear-gradient(180deg, var(--burdeos-claro) 0%, var(--burdeos) 100%);
+            color: #FFFDF8;
+            border-color: var(--burdeos);
+            box-shadow: 0 4px 12px rgba(139, 58, 74, 0.28);
+        }
+
+        /* Celebración y mensajes cariñosos */
+        @keyframes subirCelebracion {
+            0% { transform: translate(-50%, 0) scale(0.75); opacity: 1; }
+            100% { transform: translate(-50%, -150px) scale(1.4); opacity: 0; }
+        }
+
+        .destello-celebracion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            font-size: 2.6rem;
+            animation: subirCelebracion 1.85s ease-out forwards;
+        }
+
+        @keyframes mostrarMensaje {
+            0% { opacity: 0; transform: translate(-50%, -44%) scale(0.86); }
+            18% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+            82% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -56%) scale(0.95); }
+        }
+
+        .mensaje-carinoso {
+            position: fixed;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%, -50%);
+            z-index: 85;
+            pointer-events: none;
+            animation: mostrarMensaje 2.3s ease-in-out forwards;
+            background: rgba(255, 253, 248, 0.98);
+            color: var(--burdeos);
+            border: 5px solid var(--dorado);
+            border-radius: 28px;
+            padding: 18px 34px;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 700;
+            box-shadow: 0 14px 36px rgba(44, 62, 80, 0.28), 0 0 32px rgba(201, 162, 75, 0.55);
+            white-space: nowrap;
+        }
+
+        .hueco-frase {
+            display: inline-block;
+            min-width: 110px;
+            padding: 2px 14px;
+            margin: 0 4px;
+            border-bottom: 5px dashed var(--burdeos);
+            color: var(--burdeos);
+            font-weight: 800;
+        }
+
+        .hueco-completo {
+            border-bottom: 5px solid var(--salvia);
+            color: var(--salvia);
+        }
+
+        /* Indicador visual de voz */
+        .badge-voz {
+            font-family: 'Verdana', 'Arial', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 2px solid var(--dorado);
+            background: #FFFDF8;
+            color: var(--azul-noche);
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.14);
+        }
+    </style>
+<style>
+.hidden:not(label){display:none!important}
+body > [id^="pantalla-"]{padding-top:calc(var(--barra-paris,100px) + 1rem);justify-content:safe center}
+body > [id^="pantalla-"] > *{flex-shrink:0}
+header .btn-paris{padding-inline:12px}
+</style></head>
+<body>
+
+    <!-- DECORACIÓN AMBIENTAL LENTA (ESTRELLAS Y PÉTALOS) -->
+    <div id="capa-ambiente" aria-hidden="true"></div>
+
+    <!-- ========================================================= -->
+    <!-- BARRA SUPERIOR FIJA: INICIO, PROBAR VOZ Y 3 MELODÍAS      -->
+    <!-- ========================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#FAF3E8]/95 border-b-4 border-[#DFCFAF] backdrop-blur-sm px-3 py-2.5 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Izquierda: Inicio + Probar Voz -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a id="todos-juegos" href="index.html" class="btn-paris btn-crema px-4" style="min-height:54px;text-decoration:none">🏠 Juegos</a>
+                <button id="btn-volver-inicio" onclick="irAPantalla('pantalla-menu')"
+                        class="hidden btn-paris btn-crema px-4 text-base sm:text-lg"
+                        style="min-height: 54px;"
+                        aria-label="Volver a las actividades de París">
+                    <span class="text-xl">🏠</span>
+                    <span>París</span>
+                </button>
+
+                <button id="btn-probar-voz" onclick="probarVozFrancesa()"
+                        class="btn-paris btn-dorado px-4 text-base sm:text-lg"
+                        style="min-height: 54px;"
+                        aria-label="Probar voz en francés">
+                    <span class="text-xl">🔊</span>
+                    <span>Probar voz</span>
+                </button>
+
+                <!-- Indicador visual del estado de la voz -->
+                <span id="estado-voz" class="hidden badge-voz" role="status" aria-live="polite">
+                    Hablando...
+                </span>
+            </div>
+
+            <!-- Derecha: Selector de 3 melodías + Silencio -->
+            <div class="flex items-center gap-2">
+                <label for="selector-melodia" class="hidden sm:inline font-ui text-sm font-bold text-[#2C3E50]">
+                    Música:
+                </label>
+                <select id="selector-melodia" onchange="cambiarMelodiaFondo(this.value)"
+                        class="select-melodia"
+                        aria-label="Elegir música de fondo">
+                    <option value="silencio">🔇 Silencio</option>
+                    <option value="vals">🎶 Vals de París</option>
+                    <option value="sena">🎹 Paseo por el Sena</option>
+                    <option value="estrellas">✨ Noche de Estrellas</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 1: MENÚ PRINCIPAL                                -->
+    <!-- ========================================================= -->
+    <main id="pantalla-menu" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-28 pb-8 overflow-y-auto">
+        <div class="w-full max-w-2xl flex flex-col items-center text-center gap-5">
+            <!-- Ilustración SVG sencilla de la Torre Eiffel -->
+            <div class="flex items-center justify-center gap-4">
+                <span class="text-3xl sm:text-4xl text-[#C9A24B]">✨</span>
+                <svg viewBox="0 0 80 100" class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-md" aria-hidden="true">
+                    <path d="M40 6 L43 24 L48 48 L58 76 L68 94 L54 94 Q40 68 26 94 L12 94 L22 76 L32 48 L37 24 Z"
+                          fill="#2C3E50" stroke="#C9A24B" stroke-width="3" stroke-linejoin="round"/>
+                    <line x1="27" y1="54" x2="53" y2="54" stroke="#FAF3E8" stroke-width="3"/>
+                    <line x1="21" y1="72" x2="59" y2="72" stroke="#FAF3E8" stroke-width="3"/>
+                </svg>
+                <span class="text-3xl sm:text-4xl text-[#C9A24B]">✨</span>
+            </div>
+
+            <div>
+                <h1 class="text-4xl sm:text-6xl font-bold text-[#8B3A4A] tracking-tight">
+                    Recuerdos de París
+                </h1>
+                <p class="mt-2 font-ui text-lg sm:text-2xl text-[#2C3E50] font-semibold">
+                    Doux Français · Con todo cariño
+                </p>
+            </div>
+
+            <!-- 3 modos de juego gigantes -->
+            <nav class="w-full flex flex-col gap-4 mt-2" aria-label="Modos de juego">
+                <button onclick="irAPantalla('pantalla-descubrir')"
+                        class="btn-paris btn-burdeos w-full py-5 px-6 text-xl sm:text-3xl justify-start">
+                    <span class="text-4xl">🗣️</span>
+                    <span class="flex flex-col items-start text-left">
+                        <span>Escuchar y Descubrir</span>
+                        <span class="text-sm sm:text-base font-normal opacity-95">Tarjetas grandes por categorías</span>
+                    </span>
+                </button>
+
+                <button onclick="irAPantalla('pantalla-dibujo')"
+                        class="btn-paris btn-azul w-full py-5 px-6 text-xl sm:text-3xl justify-start">
+                    <span class="text-4xl">🎨</span>
+                    <span class="flex flex-col items-start text-left">
+                        <span>Encuentra el Dibujo</span>
+                        <span class="text-sm sm:text-base font-normal opacity-95">Escucha la frase y elige su dibujo</span>
+                    </span>
+                </button>
+
+                <button onclick="irAPantalla('pantalla-completar')"
+                        class="btn-paris btn-salvia w-full py-5 px-6 text-xl sm:text-3xl justify-start">
+                    <span class="text-4xl">💌</span>
+                    <span class="flex flex-col items-start text-left">
+                        <span>Completa la Frase</span>
+                        <span class="text-sm sm:text-base font-normal opacity-95">Elige la palabra que falta</span>
+                    </span>
+                </button>
+            </nav>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODO 1: ESCUCHAR Y DESCUBRIR                              -->
+    <!-- ========================================================= -->
+    <section id="pantalla-descubrir" class="hidden relative z-10 w-full h-full flex flex-col items-center px-4 pt-28 pb-8 overflow-y-auto">
+        <div class="w-full max-w-5xl flex flex-col items-center gap-4">
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#2C3E50] text-center">
+                Escuchar y Descubrir
+            </h2>
+
+            <!-- 4 Categorías -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="tablist">
+                <button class="pestana-cat activa" onclick="seleccionarCategoria('saludos', this)">
+                    👋 Saludos
+                </button>
+                <button class="pestana-cat" onclick="seleccionarCategoria('comida', this)">
+                    ☕ Comida y Café
+                </button>
+                <button class="pestana-cat" onclick="seleccionarCategoria('paris', this)">
+                    🗼 París y Amor
+                </button>
+                <button class="pestana-cat" onclick="seleccionarCategoria('naturaleza', this)">
+                    🌸 Naturaleza
+                </button>
+            </div>
+
+            <!-- Cuadrícula de tarjetas -->
+            <div id="grid-tarjetas-descubrir" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mt-2 pb-8"></div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODO 2: ENCUENTRA EL DIBUJO                               -->
+    <!-- ========================================================= -->
+    <section id="pantalla-dibujo" class="hidden relative z-10 w-full h-full flex flex-col items-center justify-between px-4 pt-28 pb-6 overflow-y-auto">
+        <div class="w-full max-w-4xl flex flex-col items-center gap-4 my-auto">
+            <!-- Selector sencillo de 2 o 3 opciones -->
+            <div class="flex items-center justify-center gap-2 sm:gap-3">
+                <button id="btn-dif-2" class="pestana-cat activa" onclick="cambiarNumOpciones(2)">
+                    2 opciones (Muy fácil)
+                </button>
+                <button id="btn-dif-3" class="pestana-cat" onclick="cambiarNumOpciones(3)">
+                    3 opciones (Fácil)
+                </button>
+            </div>
+
+            <!-- Tarjeta superior con la frase en francés, fonética y botón grande Escuchar -->
+            <div class="w-full max-w-2xl postal-tarjeta p-5 sm:p-7 flex flex-col items-center text-center gap-2 cursor-default">
+                <span class="font-ui text-sm sm:text-base font-bold uppercase tracking-wider text-[#5F7F67]">
+                    ¿Dónde está...?
+                </span>
+                <div id="dibujo-frase-fr" class="text-3xl sm:text-5xl font-bold text-[#8B3A4A]">
+                    Un croissant
+                </div>
+                <div id="dibujo-fonetica" class="font-ui text-xl sm:text-2xl font-semibold text-[#2C3E50]">
+                    (An crua-sán)
+                </div>
+                <button onclick="escucharFraseDibujo()"
+                        class="btn-paris btn-dorado px-8 py-3 text-xl sm:text-2xl mt-2">
+                    <span class="text-3xl">🔊</span>
+                    <span>Escuchar</span>
+                </button>
+            </div>
+
+            <!-- Opciones grandes con dibujo y palabra -->
+            <div id="grid-opciones-dibujo" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-2"></div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODO 3: COMPLETA LA FRASE                                 -->
+    <!-- ========================================================= -->
+    <section id="pantalla-completar" class="hidden relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-28 pb-6 overflow-y-auto">
+        <div class="w-full max-w-3xl flex flex-col items-center gap-5">
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#2C3E50] text-center">
+                Completa la Frase
+            </h2>
+
+            <!-- Tarjeta principal con dibujo, frase, fonética y botón Escuchar -->
+            <div class="w-full postal-tarjeta p-6 sm:p-8 flex flex-col items-center text-center gap-3 cursor-default">
+                <div id="completar-icono" class="text-7xl sm:text-8xl leading-none">☕</div>
+
+                <div id="completar-frase" class="text-3xl sm:text-5xl font-bold text-[#2B2420] leading-snug">
+                    Un <span class="hueco-frase">___</span> , s'il vous plaît
+                </div>
+
+                <div id="completar-fonetica" class="font-ui text-xl sm:text-2xl font-semibold text-[#2C3E50]">
+                    (An ca-fé, sil vu plé)
+                </div>
+
+                <div id="completar-traduccion" class="font-ui text-lg sm:text-xl text-[#5F7F67] font-bold">
+                    Un café, por favor
+                </div>
+
+                <button onclick="escucharFraseCompletar()"
+                        class="btn-paris btn-dorado px-8 py-3 text-xl sm:text-2xl mt-1">
+                    <span class="text-2xl">🔊</span>
+                    <span>Escuchar</span>
+                </button>
+            </div>
+
+            <!-- Botones gigantes con las opciones -->
+            <div id="opciones-completar" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+        </div>
+    </section>
+
+    <!-- CAPA PARA MENSAJES CARIÑOSOS -->
+    <div id="capa-mensajes" class="pointer-events-none fixed inset-0 z-50"></div>
+
+    <script>
+        /* =========================================================
+         * BANCO DE DATOS CON GUÍA FONÉTICA EN ESPAÑOL
+         * ========================================================= */
+        const CATEGORIAS_DESCUBRIR = {
+            saludos: [
+                { fr: 'Bonjour', fonetica: 'Bon-yur', es: 'Buenos días', icon: '☀️' },
+                { fr: 'Merci beaucoup', fonetica: 'Mer-sí bo-kú', es: 'Muchas gracias', icon: '🙏' },
+                { fr: 'Au revoir', fonetica: 'O re-vuár', es: 'Hasta pronto', icon: '👋' },
+                { fr: "S'il vous plaît", fonetica: 'Sil vu plé', es: 'Por favor', icon: '😊' }
+            ],
+            comida: [
+                { fr: 'Un café', fonetica: 'An ca-fé', es: 'Un café', icon: '☕' },
+                { fr: 'Un croissant', fonetica: 'An crua-sán', es: 'Un cruasán', icon: '🥐' },
+                { fr: 'Le pain', fonetica: 'Le pan', es: 'El pan', icon: '🥖' },
+                { fr: 'Bon appétit', fonetica: 'Bon a-pe-tí', es: 'Buen provecho', icon: '🍽️' }
+            ],
+            paris: [
+                { fr: "Je t'aime", fonetica: 'Ye tem', es: 'Te quiero', icon: '❤️' },
+                { fr: 'Paris', fonetica: 'Pa-rí', es: 'París', icon: '🗼' },
+                { fr: 'La musique', fonetica: 'La mu-sík', es: 'La música', icon: '🎵' },
+                { fr: "C'est magnifique", fonetica: 'Se ma-ñi-fík', es: 'Es maravilloso', icon: '✨' }
+            ],
+            naturaleza: [
+                { fr: 'La fleur', fonetica: 'La fler', es: 'La flor', icon: '🌸' },
+                { fr: 'Le soleil', fonetica: 'Le so-léi', es: 'El sol', icon: '🌞' },
+                { fr: 'La rose', fonetica: 'La ros', es: 'La rosa', icon: '🌹' },
+                { fr: 'Le chat', fonetica: 'Le sha', es: 'El gato', icon: '🐱' }
+            ]
+        };
+
+        const BANCO_DIBUJO = [
+            { fr: 'Un croissant', fonetica: 'An crua-sán', es: 'Un cruasán', icon: '🥐' },
+            { fr: 'Un café', fonetica: 'An ca-fé', es: 'Un café', icon: '☕' },
+            { fr: 'Bonjour', fonetica: 'Bon-yur', es: 'Buenos días', icon: '☀️' },
+            { fr: 'La musique', fonetica: 'La mu-sík', es: 'La música', icon: '🎵' },
+            { fr: 'La rose', fonetica: 'La ros', es: 'La rosa', icon: '🌹' },
+            { fr: 'Le chat', fonetica: 'Le sha', es: 'El gato', icon: '🐱' },
+            { fr: 'Le pain', fonetica: 'Le pan', es: 'El pan', icon: '🥖' },
+            { fr: 'La fleur', fonetica: 'La fler', es: 'La flor', icon: '🌸' }
+        ];
+
+        const BANCO_COMPLETAR = [
+            {
+                antes: 'Un ', despues: ", s'il vous plaît",
+                falta: 'café', opciones: ['café', 'chat'],
+                completa: "Un café, s'il vous plaît",
+                fonetica: 'An ca-fé, sil vu plé',
+                es: 'Un café, por favor',
+                icon: '☕'
+            },
+            {
+                antes: 'Bon', despues: '',
+                falta: 'jour', opciones: ['soir', 'jour'],
+                completa: 'Bonjour',
+                fonetica: 'Bon-yur',
+                es: 'Buenos días',
+                icon: '☀️'
+            },
+            {
+                antes: 'Merci ', despues: '',
+                falta: 'beaucoup', opciones: ['beaucoup', 'pain'],
+                completa: 'Merci beaucoup',
+                fonetica: 'Mer-sí bo-kú',
+                es: 'Muchas gracias',
+                icon: '💐'
+            },
+            {
+                antes: 'Je ', despues: '',
+                falta: "t'aime", opciones: ['soleil', "t'aime"],
+                completa: "Je t'aime",
+                fonetica: 'Ye tem',
+                es: 'Te quiero',
+                icon: '❤️'
+            },
+            {
+                antes: 'Au ', despues: '',
+                falta: 'revoir', opciones: ['revoir', 'fleur'],
+                completa: 'Au revoir',
+                fonetica: 'O re-vuár',
+                es: 'Hasta pronto',
+                icon: '👋'
+            },
+            {
+                antes: 'Bon ', despues: '',
+                falta: 'appétit', opciones: ['café', 'appétit'],
+                completa: 'Bon appétit',
+                fonetica: 'Bon a-pe-tí',
+                es: 'Buen provecho',
+                icon: '🥐'
+            }
+        ];
+
+        const MENSAJES_ACIERTO = [
+            '¡Muy bien! ❤️',
+            '¡Bravo! ✨',
+            '¡Qué buena memoria!',
+            '¡Magnifique! 🌟'
+        ];
+
+        const MENSAJES_ANIMO = [
+            '¡Casi! Mira la que brilla',
+            '¡Qué bien intentarlo!',
+            'Te ayudo con cariño'
+        ];
+
+        /* =========================================================
+         * 1. VOZ EN FRANCÉS (Web Speech API)
+         * ========================================================= */
+        let vozFrancesa = null;
+        let estadoVozTimer = null;
+
+        function cargarVocesFrancesas() {
+            if (!('speechSynthesis' in window)) return;
+            const voces = window.speechSynthesis.getVoices();
+            if (!voces || voces.length === 0) return;
+
+            // Prioridad: fr-FR nativa -> cualquier fr- -> null
+            vozFrancesa =
+                voces.find(v => v.lang === 'fr-FR' || v.lang === 'fr_FR') ||
+                voces.find(v => v.lang && v.lang.toLowerCase().startsWith('fr')) ||
+                null;
+        }
+
+        if ('speechSynthesis' in window) {
+            cargarVocesFrancesas();
+            window.speechSynthesis.onvoiceschanged = cargarVocesFrancesas;
+        }
+
+        function mostrarEstadoVoz(texto, duracionMs = 2600) {
+            const badge = document.getElementById('estado-voz');
+            if (!badge) return;
+            badge.textContent = texto;
+            badge.classList.remove('hidden');
+            clearTimeout(estadoVozTimer);
+            estadoVozTimer = setTimeout(() => {
+                badge.classList.add('hidden');
+            }, duracionMs);
+        }
+
+        function hablarFrances(texto) {
+            if (!('speechSynthesis' in window)) {
+                mostrarEstadoVoz('Sin voz en este navegador', 3500);
+                return;
+            }
+            try {
+                cargarVocesFrancesas();
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(texto);
+                utter.lang = 'fr-FR';
+                if (vozFrancesa) utter.voice = vozFrancesa;
+                utter.rate = 0.85;
+                utter.pitch = 1.02;
+
+                utter.onstart = () => mostrarEstadoVoz('Hablando...', 4500);
+                utter.onend = () => {
+                    clearTimeout(estadoVozTimer);
+                    document.getElementById('estado-voz').classList.add('hidden');
+                };
+                utter.onerror = () => mostrarEstadoVoz('Voz no disponible', 3500);
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                mostrarEstadoVoz('Voz no disponible', 3500);
+            }
+        }
+
+        function probarVozFrancesa() {
+            tocarAcordeVariado();
+            hablarFrances('Bonjour, bienvenue à Paris');
+        }
+
+        /* =========================================================
+         * 2. MÚSICA VARIADA CON WEB AUDIO API (3 MELODÍAS + ACORDES)
+         * ========================================================= */
+        let audioCtx = null;
+        let melodiaActual = 'silencio';
+        let melodiaTimer = null;
+        let pasoMelodia = 0;
+        let idxAcordeEfecto = 0;
+
+        function asegurarAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        document.addEventListener('pointerdown', asegurarAudio, { passive: true });
+
+        // Síntesis suave con distintos timbres según la melodía
+        function tocarNotaInstrumento(freq, duracion = 1.6, volumen = 0.08, tipo = 'sine', corte = 1600) {
+            try {
+                asegurarAudio();
+                if (!audioCtx) return;
+
+                const ahora = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const armonico = audioCtx.createOscillator();
+                const filtro = audioCtx.createBiquadFilter();
+                const ganancia = audioCtx.createGain();
+
+                osc.type = tipo;
+                osc.frequency.setValueAtTime(freq, ahora);
+
+                armonico.type = 'sine';
+                armonico.frequency.setValueAtTime(freq * 2, ahora);
+
+                filtro.type = 'lowpass';
+                filtro.frequency.setValueAtTime(corte, ahora);
+
+                ganancia.gain.setValueAtTime(0.0001, ahora);
+                ganancia.gain.linearRampToValueAtTime(volumen, ahora + 0.03);
+                ganancia.gain.exponentialRampToValueAtTime(0.0001, ahora + duracion);
+
+                osc.connect(filtro);
+                armonico.connect(filtro);
+                filtro.connect(ganancia);
+                ganancia.connect(audioCtx.destination);
+
+                osc.start(ahora);
+                armonico.start(ahora);
+                osc.stop(ahora + duracion + 0.06);
+                armonico.stop(ahora + duracion + 0.06);
+            } catch (e) {
+                // Fallo silencioso seguro
+            }
+        }
+
+        // 3 melodías distintas
+        const MELODIAS = {
+            // Vals lento en 3/4 (sonido cálido de piano/acordeón suave)
+            vals: {
+                tempo: 620,
+                notas: [
+                    { f: 392.00, d: 1.4, v: 0.065, t: 'triangle', c: 1200 }, // Sol
+                    { f: 493.88, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // Si
+                    { f: 587.33, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // Re
+                    { f: 523.25, d: 1.4, v: 0.065, t: 'triangle', c: 1200 }, // Do
+                    { f: 493.88, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // Si
+                    { f: 440.00, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // La
+                    { f: 329.63, d: 1.4, v: 0.065, t: 'triangle', c: 1100 }, // Mi
+                    { f: 440.00, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // La
+                    { f: 523.25, d: 1.0, v: 0.038, t: 'sine',     c: 1400 }, // Do
+                    { f: 440.00, d: 1.4, v: 0.060, t: 'triangle', c: 1200 }, // La
+                    { f: 392.00, d: 1.2, v: 0.040, t: 'sine',     c: 1300 }, // Sol
+                    { f: 329.63, d: 1.3, v: 0.035, t: 'sine',     c: 1300 }  // Mi
+                ]
+            },
+            // Arpegios lentos tipo piano de fieltro con progresión armónica distinta
+            sena: {
+                tempo: 540,
+                notas: [
+                    { f: 261.63, d: 2.0, v: 0.06,  t: 'sine', c: 950 }, // Do
+                    { f: 329.63, d: 1.8, v: 0.045, t: 'sine', c: 1000 }, // Mi
+                    { f: 392.00, d: 1.8, v: 0.045, t: 'sine', c: 1000 }, // Sol
+                    { f: 493.88, d: 2.0, v: 0.042, t: 'sine', c: 1100 }, // Si
+                    { f: 220.00, d: 2.0, v: 0.06,  t: 'sine', c: 900 }, // La
+                    { f: 261.63, d: 1.8, v: 0.045, t: 'sine', c: 1000 }, // Do
+                    { f: 329.63, d: 1.8, v: 0.045, t: 'sine', c: 1000 }, // Mi
+                    { f: 392.00, d: 2.0, v: 0.042, t: 'sine', c: 1100 }, // Sol
+                    { f: 174.61, d: 2.1, v: 0.065, t: 'sine', c: 880 }, // Fa
+                    { f: 261.63, d: 1.8, v: 0.045, t: 'sine', c: 980 }, // Do
+                    { f: 329.63, d: 1.8, v: 0.045, t: 'sine', c: 980 }, // Mi
+                    { f: 440.00, d: 2.0, v: 0.042, t: 'sine', c: 1100 }  // La
+                ]
+            },
+            // Notas espaciadas dulces tipo cajita de música
+            estrellas: {
+                tempo: 920,
+                notas: [
+                    { f: 659.25, d: 2.1, v: 0.042, t: 'sine', c: 2200 }, // Mi5
+                    { f: 523.25, d: 2.1, v: 0.038, t: 'sine', c: 2100 }, // Do5
+                    { f: 783.99, d: 2.2, v: 0.040, t: 'sine', c: 2200 }, // Sol5
+                    { f: 587.33, d: 2.1, v: 0.038, t: 'sine', c: 2100 }, // Re5
+                    { f: 698.46, d: 2.2, v: 0.040, t: 'sine', c: 2200 }, // Fa5
+                    { f: 659.25, d: 2.1, v: 0.038, t: 'sine', c: 2100 }, // Mi5
+                    { f: 523.25, d: 2.3, v: 0.040, t: 'sine', c: 2000 }, // Do5
+                    { f: 493.88, d: 2.4, v: 0.036, t: 'sine', c: 2000 }  // Si4
+                ]
+            }
+        };
+
+        function detenerMelodiaFondo() {
+            if (melodiaTimer) {
+                clearInterval(melodiaTimer);
+                melodiaTimer = null;
+            }
+        }
+
+        function cambiarMelodiaFondo(clave) {
+            melodiaActual = clave;
+            detenerMelodiaFondo();
+            pasoMelodia = 0;
+
+            if (clave === 'silencio' || !MELODIAS[clave]) return;
+
+            asegurarAudio();
+            const m = MELODIAS[clave];
+
+            const tocarPaso = () => {
+                const n = m.notas[pasoMelodia % m.notas.length];
+                tocarNotaInstrumento(n.f, n.d, n.v, n.t, n.c);
+                pasoMelodia++;
+            };
+
+            tocarPaso();
+            melodiaTimer = setInterval(tocarPaso, m.tempo);
+        }
+
+        // Acordes cálidos que varían en cada interacción (para no repetir siempre el mismo sonido)
+        const ACORDES_VARIADOS = [
+            [261.63, 329.63, 392.00], // Do mayor
+            [349.23, 440.00, 523.25], // Fa mayor
+            [392.00, 493.88, 587.33], // Sol mayor
+            [329.63, 392.00, 493.88], // Mi menor suave
+            [293.66, 349.23, 440.00]  // Re menor suave
+        ];
+
+        function tocarAcordeVariado() {
+            const acorde = ACORDES_VARIADOS[idxAcordeEfecto % ACORDES_VARIADOS.length];
+            idxAcordeEfecto++;
+            acorde.forEach((f, i) => {
+                setTimeout(() => tocarNotaInstrumento(f, 1.5, 0.11, 'sine', 1500), i * 85);
+            });
+        }
+
+        function tocarAciertoAlegre() {
+            const acorde = ACORDES_VARIADOS[idxAcordeEfecto % ACORDES_VARIADOS.length];
+            idxAcordeEfecto++;
+            const secuencia = [...acorde, acorde[0] * 2];
+            secuencia.forEach((f, i) => {
+                setTimeout(() => tocarNotaInstrumento(f, 1.7, 0.13, 'sine', 1800), i * 110);
+            });
+        }
+
+        function tocarAnimoSuave() {
+            tocarNotaInstrumento(329.63, 1.2, 0.08, 'sine', 1200);
+        }
+
+        /* =========================================================
+         * DECORACIÓN AMBIENTAL LENTA
+         * ========================================================= */
+        function iniciarAmbiente() {
+            const capa = document.getElementById('capa-ambiente');
+            const iconos = ['✨', '🌸', '•', '⭐', '🌸'];
+            for (let i = 0; i < 16; i++) {
+                const p = document.createElement('span');
+                p.className = 'particula-ambiente';
+                p.textContent = iconos[i % iconos.length];
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.fontSize = `${14 + Math.random() * 16}px`;
+                p.style.color = i % 2 === 0 ? '#C9A24B' : '#D49BA4';
+                p.style.animationDuration = `${13 + Math.random() * 12}s`;
+                p.style.animationDelay = `-${Math.random() * 14}s`;
+                capa.appendChild(p);
+            }
+        }
+
+        /* =========================================================
+         * CELEBRACIONES Y MENSAJES CARIÑOSOS
+         * ========================================================= */
+        let idxMensaje = 0;
+
+        function mostrarMensaje(texto, duracion = 2300) {
+            const capa = document.getElementById('capa-mensajes');
+            capa.innerHTML = '';
+            const div = document.createElement('div');
+            div.className = 'mensaje-carinoso';
+            div.textContent = texto;
+            capa.appendChild(div);
+            setTimeout(() => div.remove(), duracion);
+        }
+
+        function lanzarCelebracion(conCorazones = false) {
+            const simbolos = conCorazones ? ['❤️', '⭐', '✨', '💛'] : ['⭐', '✨', '🌟'];
+            for (let i = 0; i < 12; i++) {
+                const el = document.createElement('span');
+                el.className = 'destello-celebracion';
+                el.textContent = simbolos[i % simbolos.length];
+                el.style.left = `${16 + Math.random() * 68}%`;
+                el.style.top = `${52 + Math.random() * 20}%`;
+                el.style.animationDelay = `${i * 0.08}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2000);
+            }
+        }
+
+        /* =========================================================
+         * NAVEGACIÓN ENTRE PANTALLAS
+         * ========================================================= */
+        let pantallaActual = 'pantalla-menu';
+
+        function irAPantalla(idDestino) {
+            asegurarAudio();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            clearTimeout(timerSiguienteDibujo);
+            clearTimeout(timerSiguienteCompletar);
+
+            ['pantalla-menu', 'pantalla-descubrir', 'pantalla-dibujo', 'pantalla-completar'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(idDestino).classList.remove('hidden');
+            pantallaActual = idDestino;
+
+            document.getElementById('todos-juegos').classList.toggle('hidden', idDestino !== 'pantalla-menu');
+            const btnVolver = document.getElementById('btn-volver-inicio');
+            if (idDestino === 'pantalla-menu') {
+                btnVolver.classList.add('hidden');
+            } else {
+                btnVolver.classList.remove('hidden');
+            }
+
+            tocarAcordeVariado();
+
+            if (idDestino === 'pantalla-descubrir') {
+                renderizarDescubrir('saludos');
+            } else if (idDestino === 'pantalla-dibujo') {
+                cargarRondaDibujo(false);
+            } else if (idDestino === 'pantalla-completar') {
+                cargarRondaCompletar(false);
+            }
+        }
+
+        /* =========================================================
+         * MODO 1: ESCUCHAR Y DESCUBRIR
+         * ========================================================= */
+        function seleccionarCategoria(clave, btnEl) {
+            document.querySelectorAll('#pantalla-descubrir .pestana-cat').forEach(b => b.classList.remove('activa'));
+            btnEl.classList.add('activa');
+            tocarAcordeVariado();
+            renderizarDescubrir(clave);
+        }
+
+        function renderizarDescubrir(clave) {
+            const grid = document.getElementById('grid-tarjetas-descubrir');
+            grid.innerHTML = '';
+            const items = CATEGORIAS_DESCUBRIR[clave] || [];
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'postal-tarjeta p-5 flex flex-col items-center justify-between text-center gap-2 min-h-[250px]';
+                card.innerHTML = `
+                    <span class="text-6xl sm:text-7xl leading-none">${item.icon}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-2xl sm:text-3xl font-bold text-[#8B3A4A]">${item.fr}</span>
+                        <span class="font-ui text-lg sm:text-xl font-semibold text-[#2C3E50]">(${item.fonetica})</span>
+                        <span class="font-ui text-base sm:text-lg font-bold text-[#5F7F67]">${item.es}</span>
+                    </div>
+                    <button class="btn-paris btn-dorado w-full py-2.5 text-lg mt-1" style="min-height:52px;">
+                        <span>🔊</span>
+                        <span>Escuchar</span>
+                    </button>
+                `;
+                card.addEventListener('pointerdown', () => {
+                    card.classList.remove('tarjeta-activa');
+                    void card.offsetWidth;
+                    card.classList.add('tarjeta-activa');
+                    tocarAcordeVariado();
+                    hablarFrances(item.fr);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+         * MODO 2: ENCUENTRA EL DIBUJO
+         * ========================================================= */
+        let numOpcionesDibujo = 2;
+        let idxObjetivoDibujo = 0;
+        let itemObjetivoDibujo = null;
+        let bloqueadoDibujo = false;
+        let timerSiguienteDibujo = null;
+
+        function cambiarNumOpciones(n) {
+            numOpcionesDibujo = n;
+            document.getElementById('btn-dif-2').classList.toggle('activa', n === 2);
+            document.getElementById('btn-dif-3').classList.toggle('activa', n === 3);
+            cargarRondaDibujo(false);
+        }
+
+        function cargarRondaDibujo(avanzar = true) {
+            bloqueadoDibujo = false;
+            if (avanzar) {
+                idxObjetivoDibujo = (idxObjetivoDibujo + 1) % BANCO_DIBUJO.length;
+            }
+            itemObjetivoDibujo = BANCO_DIBUJO[idxObjetivoDibujo];
+
+            document.getElementById('dibujo-frase-fr').textContent = itemObjetivoDibujo.fr;
+            document.getElementById('dibujo-fonetica').textContent = `(${itemObjetivoDibujo.fonetica})`;
+
+            const otros = BANCO_DIBUJO.filter(x => x.fr !== itemObjetivoDibujo.fr);
+            otros.sort(() => Math.random() - 0.5);
+            const opciones = [itemObjetivoDibujo, ...otros.slice(0, numOpcionesDibujo - 1)];
+            opciones.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('grid-opciones-dibujo');
+            grid.className = numOpcionesDibujo === 3
+                ? 'w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mt-2'
+                : 'w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-2';
+            grid.innerHTML = '';
+
+            opciones.forEach(op => {
+                const esCorrecta = op.fr === itemObjetivoDibujo.fr;
+                const btn = document.createElement('button');
+                btn.className = 'postal-tarjeta p-6 sm:p-8 flex flex-col items-center justify-center gap-3 min-h-[190px] sm:min-h-[220px]';
+                btn.dataset.correcta = esCorrecta ? '1' : '0';
+                btn.innerHTML = `
+                    <span class="text-7xl sm:text-8xl leading-none">${op.icon}</span>
+                    <span class="font-ui text-xl sm:text-2xl text-[#2C3E50] font-bold">${op.es}</span>
+                `;
+                btn.addEventListener('pointerdown', () => elegirOpcionDibujo(btn, esCorrecta));
+                grid.appendChild(btn);
+            });
+        }
+
+        function escucharFraseDibujo() {
+            if (!itemObjetivoDibujo) return;
+            hablarFrances(itemObjetivoDibujo.fr);
+        }
+
+        function elegirOpcionDibujo(btn, esCorrecta) {
+            if (bloqueadoDibujo) return;
+
+            if (esCorrecta) {
+                bloqueadoDibujo = true;
+                btn.classList.remove('guia-dorada');
+                btn.classList.add('tarjeta-activa');
+                tocarAciertoAlegre();
+                lanzarCelebracion(false);
+                mostrarMensaje(MENSAJES_ACIERTO[idxMensaje++ % MENSAJES_ACIERTO.length]);
+                hablarFrances(itemObjetivoDibujo.fr);
+
+                timerSiguienteDibujo = setTimeout(() => {
+                    if (pantallaActual === 'pantalla-dibujo') {
+                        cargarRondaDibujo(true);
+                    }
+                }, 2600);
+            } else {
+                tocarAnimoSuave();
+                btn.classList.add('opcion-atenuada');
+                const correcta = document.querySelector('#grid-opciones-dibujo [data-correcta="1"]');
+                if (correcta) correcta.classList.add('guia-dorada');
+                mostrarMensaje(MENSAJES_ANIMO[idxMensaje++ % MENSAJES_ANIMO.length], 2000);
+            }
+        }
+
+        /* =========================================================
+         * MODO 3: COMPLETA LA FRASE
+         * ========================================================= */
+        let idxCompletar = 0;
+        let itemCompletar = null;
+        let bloqueadoCompletar = false;
+        let timerSiguienteCompletar = null;
+
+        function cargarRondaCompletar(avanzar = true) {
+            bloqueadoCompletar = false;
+            if (avanzar) {
+                idxCompletar = (idxCompletar + 1) % BANCO_COMPLETAR.length;
+            }
+            itemCompletar = BANCO_COMPLETAR[idxCompletar];
+
+            document.getElementById('completar-icono').textContent = itemCompletar.icon;
+            document.getElementById('completar-fonetica').textContent = `(${itemCompletar.fonetica})`;
+            document.getElementById('completar-traduccion').textContent = itemCompletar.es;
+            document.getElementById('completar-frase').innerHTML =
+                `${itemCompletar.antes}<span id="hueco-texto" class="hueco-frase">___</span>${itemCompletar.despues}`;
+
+            const cont = document.getElementById('opciones-completar');
+            cont.innerHTML = '';
+
+            itemCompletar.opciones.forEach(palabra => {
+                const esCorrecta = palabra === itemCompletar.falta;
+                const btn = document.createElement('button');
+                btn.className = 'btn-paris btn-crema py-5 px-6 text-2xl sm:text-4xl min-h-[82px]';
+                btn.dataset.correcta = esCorrecta ? '1' : '0';
+                btn.textContent = palabra;
+                btn.addEventListener('pointerdown', () => elegirOpcionCompletar(btn, esCorrecta));
+                cont.appendChild(btn);
+            });
+        }
+
+        function escucharFraseCompletar() {
+            if (!itemCompletar) return;
+            hablarFrances(itemCompletar.completa);
+        }
+
+        function elegirOpcionCompletar(btn, esCorrecta) {
+            if (bloqueadoCompletar) return;
+
+            if (esCorrecta) {
+                bloqueadoCompletar = true;
+                btn.classList.remove('guia-dorada', 'btn-crema');
+                btn.classList.add('btn-salvia');
+
+                const hueco = document.getElementById('hueco-texto');
+                if (hueco) {
+                    hueco.textContent = itemCompletar.falta;
+                    hueco.classList.add('hueco-completo');
+                }
+
+                tocarAciertoAlegre();
+                lanzarCelebracion(true);
+                mostrarMensaje('¡Bravo! ❤️');
+                hablarFrances(itemCompletar.completa);
+
+                timerSiguienteCompletar = setTimeout(() => {
+                    if (pantallaActual === 'pantalla-completar') {
+                        cargarRondaCompletar(true);
+                    }
+                }, 2800);
+            } else {
+                tocarAnimoSuave();
+                btn.classList.add('opcion-atenuada');
+                const correcta = document.querySelector('#opciones-completar [data-correcta="1"]');
+                if (correcta) correcta.classList.add('guia-dorada');
+                mostrarMensaje(MENSAJES_ANIMO[idxMensaje++ % MENSAJES_ANIMO.length], 2000);
+            }
+        }
+
+        // Inicio
+        iniciarAmbiente();
+    </script>
+<script>
+const barraParis = document.querySelector('header');
+new ResizeObserver(() => document.documentElement.style.setProperty('--barra-paris', barraParis.offsetHeight+'px')).observe(barraParis);
+</script>
+</body>
+</html>
