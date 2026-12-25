@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>El crucigrama</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d1b19;--paper:#f8f7f3;--desk:#24595c;--yel:#ffd34d;--pen:#1c4fc4}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:none;overflow:hidden}
+body{position:fixed;inset:0;background:var(--desk);color:var(--ink);font:700 24px/1.15 "Atkinson Hyperlegible",Verdana,sans-serif;display:flex;flex-direction:column;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#bar{display:flex;gap:10px;align-items:stretch;flex:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}button *{pointer-events:none}
+#bar button{height:clamp(56px,10vh,84px);border-radius:18px;background:#fff;padding:0 18px;font-size:clamp(24px,3.4vw,36px)}
+#bar #flip{flex:1;background:var(--yel);font-size:clamp(26px,4.4vw,46px)}
+#home svg{display:block;width:32px;height:32px}
+button:focus-visible{outline:4px solid var(--pen);outline-offset:2px}
+#stage{position:relative;flex:1;perspective:2200px}
+.page{position:absolute;inset:0;background:var(--paper);border-radius:4px 14px 14px 4px;overflow:hidden;box-shadow:0 6px 18px #0006;display:grid;padding:14px 18px;gap:10px 26px;align-items:center;justify-items:center}
+.page::before{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:linear-gradient(90deg,#0003,#0000);pointer-events:none}
+.page.off{visibility:hidden}
+h1{margin:0;font:400 clamp(30px,4.6vw,58px)/1 "Abril Fatface",Georgia,serif}
+.side{display:flex;flex-direction:column;gap:clamp(8px,1.8vh,18px);width:100%}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.5vh,16px);font-size:var(--f)}
+li{display:flex;gap:.45em;align-items:baseline}li b{min-width:1.1em;text-align:right}
+.sol li{color:var(--pen)}.sol li b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(var(--w),var(--c));grid-auto-rows:var(--c);gap:3px;padding:3px;position:relative}
+.k{position:relative;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 3px var(--ink);font-size:calc(var(--c)*.68);line-height:1;padding:0;width:var(--c);height:var(--c);border-radius:0;font-weight:700}
+.k i{position:absolute;left:4px;top:2px;font:700 calc(var(--c)*.27)/1 "Atkinson Hyperlegible",Verdana,sans-serif}
+.k.h{background:var(--yel)}
+.k.p{color:var(--pen)}
+.k.p span{animation:w .35s ease-out}
+.fin .k{background:#d5f0d6}
+#ok{min-height:1.1em;color:#1d7a3e;font-size:clamp(28px,4vw,46px);margin:0}
+@keyframes w{from{transform:scale(1.7);opacity:0}}
+/* hoja que pasa: tiras encadenadas que se curvan */
+.leaf{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;z-index:5}
+.st{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.st>.f,.st>.b{position:absolute;inset:0 -1px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.st>.b{transform:rotateY(180deg);background:#eeece5}
+.st .page{box-shadow:none;inset:0 auto 0 auto;border-radius:0}
+.st u{position:absolute;inset:0;background:#000;opacity:0}
+.cast{position:absolute;inset:0;background:linear-gradient(90deg,#0009,#0000 70%);z-index:4;opacity:0;pointer-events:none}
+@media(max-height:360px){#bar button{height:50px}h1{font-size:26px}.page{padding-block:8px}.side{gap:5px}ol{gap:3px}#ok{font-size:24px}}
+@media(orientation:landscape){.page{grid-template-columns:auto minmax(0,1fr)}}
+@media(orientation:portrait){.page{grid-template-rows:auto 1fr;align-items:start}.page .grid{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.k.p span{animation:none}}
+</style></head><body>
+<div id="bar"><button id="home" aria-label="Volver a los juegos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button><button id="flip"></button><button id="next">Otro</button></div>
+<div id="stage"></div>
+<script>{
+/* w, h: tamaño · p: palabras [columna, fila, h/v, palabra, pista] · o: casillas en hueco [columna, fila] */
+const P=[
+{"w":6,"h":5,"p":[[1,0,"v","PIANO","Tiene teclas"],[4,0,"v","CASA","Donde vivimos"],[0,1,"h","SILLA","Para sentarse"],[3,3,"h","PAN","Lo hace el panadero"],[0,4,"h","SOL","Sale de día"]],"o":[[1,1],[1,4],[2,4],[4,1],[4,2],[4,3],[5,3]]},
+{"w":6,"h":6,"p":[[1,0,"v","VACA","Dice mu"],[0,1,"h","GATO","Dice miau"],[3,1,"v","OVEJA","Nos da lana"],[5,1,"v","PERRO","Dice guau"],[2,5,"h","PATO","Dice cuá cuá"]],"o":[[1,1],[1,2],[1,3],[2,1],[3,4],[3,5],[5,3],[5,5]]},
+{"w":7,"h":5,"p":[[1,0,"h","LECHE","La da la vaca"],[4,0,"v","HUEVO","Lo pone la gallina"],[6,1,"v","SOPA","Se come con cuchara"],[2,2,"h","QUESO","Le gusta al ratón"],[0,4,"h","POLLO","Asado, qué rico"]],"o":[[2,0],[3,0],[3,4],[4,1],[4,4],[5,2],[6,2],[6,3]]},
+{"w":7,"h":5,"p":[[0,0,"v","FLOR","Huele muy bien"],[0,1,"h","LUNA","Sale de noche"],[2,1,"v","NUBE","Trae la lluvia"],[6,2,"v","SOL","Sale de día"],[2,3,"h","BARCO","Va por el mar"]],"o":[[0,2],[0,3],[1,1],[2,2],[2,4],[3,1],[3,3],[6,3],[6,4]]},
+{"w":7,"h":5,"p":[[0,0,"v","SILLA","Para sentarse"],[4,0,"v","RELOJ","Da la hora"],[6,0,"v","CAMA","Para dormir"],[3,1,"h","MESA","Ahí comemos"],[0,3,"h","LIBRO","Para leer"]],"o":[[0,1],[0,4],[3,3],[4,1],[4,2],[4,3],[4,4],[6,1],[6,2]]},
+{"w":8,"h":4,"p":[[1,0,"v","AGUA","Para beber"],[5,0,"v","MANO","Tiene cinco dedos"],[7,0,"v","ROSA","Flor con espinas"],[3,1,"h","PIANO","Tiene teclas"],[0,3,"h","ZAPATO","Va en el pie"]],"o":[[1,2],[1,3],[5,1],[5,2],[5,3],[6,1],[7,2],[7,3]]}];
+const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=0,sol=false,done=new Set,busy=false;
+const cells=p=>{const m=new Map;p.p.forEach(([x,y,d,w],i)=>[...w].forEach((l,j)=>{const k=(x+(d=='h'?j:0))+','+(y+(d=='v'?j:0)),c=m.get(k)||{};c.l=l;if(!j)c.n=i+1;m.set(k,c)}));return m};
+const cap=s=>s[0]+s.slice(1).toLowerCase();
+function page(s){const p=P[n],m=cells(p),H=new Set(p.o.map(String)),fin=[...H].every(k=>done.has(k));let g='';
+ for(const[k,c]of m){const[x,y]=k.split(',').map(Number),at=`grid-area:${y+1}/${x+1}`,num=c.n?`<i>${c.n}</i>`:'';
+  if(!s&&H.has(k)&&!done.has(k))g+=`<button class="k h" data-k="${k}" style="${at}" aria-label="Casilla vacía">${num}</button>`;
+  else g+=`<div class="k${H.has(k)?' p':''}" data-c="${k}" style="${at}">${num}<span>${c.l}</span></div>`}
+ return`<div class="grid${!s&&fin?' fin':''}" style="--w:${p.w}">${g}</div><div class="side"><h1>${s?'Soluciones':'Crucigrama'}</h1><ol>${p.p.map((q,i)=>`<li><b>${i+1}</b><span>${s?cap(q[3]):q[4]}</span></li>`).join('')}</ol>${s?'':`<p id="ok">${fin?'¡Muy bien!':''}</p>`}</div>`}
+function size(){const p=P[n],W=stage.clientWidth,H=stage.clientHeight,land=innerWidth>innerHeight;
+ const c=land?Math.min((H-34)/p.h-3.6,(W*.56-30)/p.w-3.6,118):Math.min((W-46)/p.w-3.6,(H*.52)/p.h-3.6,118);
+ stage.style.setProperty('--c',Math.floor(c)+'px');const sw=land?W-(c+3)*p.w-80:W-40;stage.style.setProperty('--f',Math.max(18,Math.min(46,sw/11.2,(land?H:H*.42)/10.5))+'px')}
+function draw(){size();stage.innerHTML=`<div class="page sol${sol?'':' off'}" id="S">${page(true)}</div><div class="page${sol?' off':''}" id="C">${page(false)}</div>`;$('flip').textContent=sol?'Crucigrama':'Ver soluciones';$('next').style.visibility=sol?'hidden':''}
+function turn(){const go=!sol,W=stage.clientWidth;$('flip').textContent=go?'Crucigrama':'Ver soluciones';$('next').style.visibility=go?'hidden':'';
+ if(calm){sol=go;return draw()}
+ busy=true;const C=$('C'),S=$('S'),N=9,w=W/N,leaf=document.createElement('div'),cast=document.createElement('div'),st=[];leaf.className='leaf';cast.className='cast';let par=leaf;
+ for(let i=0;i<N;i++){const e=document.createElement('div');e.className='st';e.style.cssText=`left:${i?w:0}px;width:${w}px`;const f=document.createElement('div'),b=document.createElement('div'),c=C.cloneNode(true);f.className='f';b.className='b';c.className='page';c.removeAttribute('id');c.querySelectorAll('[id]').forEach(q=>q.id=='ok'&&(q.style.cssText='min-height:1.1em;color:#1d7a3e;font-size:clamp(28px,4vw,46px);margin:0',q.removeAttribute('id')));c.querySelectorAll('.p span').forEach(q=>q.style.animation='none');c.style.cssText=`width:${W}px;left:${-i*w}px;right:auto`;
+  f.append(c,document.createElement('u'));b.append(document.createElement('u'));e.append(f,b);par.append(e);par=e;st.push(e)}
+ const pose=t=>{const e=t<.5?2*t*t:1-2*(1-t)*(1-t),base=-180*e,curl=-Math.sin(Math.PI*2*t)*7.5;st[0].style.transform=`rotateY(${base-curl*(N-1)/2}deg)`;for(let i=1;i<N;i++)st[i].style.transform=`rotateY(${curl}deg)`;
+  st.forEach((q,i)=>{const a=Math.abs(base+curl*(i-(N-1)/2)),sh=Math.sin(Math.min(180,a)*Math.PI/180);q.children[0].lastChild.style.opacity=sh*.3;q.children[1].lastChild.style.opacity=sh*.22});cast.style.opacity=(1-e)*.75};
+ S.classList.remove('off');C.classList.add('off');pose(go?0:1);stage.append(cast,leaf);
+ const t0=performance.now(),D=1250;(function f(now){const x=Math.min(1,Math.max(0,(now-t0)/D));pose(go?x:1-x);if(x<1)requestAnimationFrame(f);else{sol=go;busy=false;last=0;draw()}})(t0)}
+function fill(b){const k=b.dataset.k;done.add(k);draw();for(const q of $('C').querySelectorAll('.p span'))if(q.parentNode.dataset.c!=k)q.style.animation='none'}
+let last=0;
+function act(b){if(busy)return;if(b.id=='home')location.href='index.html';else if(b.id=='flip')turn();else if(b.id=='next'){n=(n+1)%P.length;done=new Set;sol=false;draw()}else if(b.dataset.k)fill(b)}
+/* Solo responden los botones, al levantar el dedo; un temblor no cuenta dos veces. */
+let start=null;
+document.addEventListener('pointerdown',e=>{start=e.target.closest?.('button')});
+document.addEventListener('pointerup',e=>{if(e.button>0)return;const b=start;start=null;if(!b||!b.isConnected||performance.now()-last<250)return;last=performance.now();act(b)});
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!e.detail&&!e.pointerType)act(b)});
+for(const v of['contextmenu','selectstart','dragstart','gesturestart','dblclick'])document.addEventListener(v,e=>e.preventDefault(),{passive:false});
+addEventListener('resize',()=>{if(!busy)draw();else setTimeout(draw,1400)});
+draw();
+}</script></body></html>
