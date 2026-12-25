@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Francés</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12304a;--sky:#8fd3f7;--hill:#5fae57;--hill2:#8ccb6a;--sun:#ffd23f;--on:#12304a}
+.night{--sky:#152a5c;--hill:#1f4a4c;--hill2:#2d6259;--sun:#f4ecc8;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:700 26px/1.3 "Atkinson Hyperlegible",Verdana,sans-serif;display:flex;flex-direction:column}
+header{position:relative;overflow:hidden;background:var(--sky);color:var(--on);flex:1 0 auto;min-height:44%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px max(5vw,18px) 90px}
+header>div,#clock{position:relative;z-index:1}
+#clock{width:min(40vw,38vh,340px);flex:none}
+#hi{margin:0;font-size:clamp(24px,4.1vw,38px)}
+#dig{font-size:clamp(58px,13vw,136px);line-height:1;margin:.08em 0;font-variant-numeric:tabular-nums}
+#say{margin:0;font-size:clamp(24px,4.1vw,38px);line-height:1.2}
+#day{margin:.4em 0 0;font-size:clamp(26px,4.6vw,46px);line-height:1.15}
+.in header{flex:none;min-height:0;padding-block:12px 26px;align-items:center}
+.in #hi,.in #say{display:none}.in #dig{font-size:clamp(46px,8.4vw,72px)}.in #day{margin:0;font-size:clamp(22px,3.6vw,31px)}
+.in #clock{width:92px}
+main{padding:18px max(4vw,16px) 24px;width:100%;max-width:1100px;margin:auto}
+.in main{flex:1;margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:22px;background:#ffd23f;padding:12px 10px;min-height:72px;font-size:clamp(26px,4.3vw,38px);line-height:1.15;}
+button:focus-visible{outline:5px solid #12304a;outline-offset:3px}
+button:active{transform:scale(.98)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fija .gone{display:block;visibility:hidden}.fija .two:has(.gone){grid-template-columns:repeat(2,minmax(0,1fr))}
+.none{background:#e3eef5;width:100%}
+.q{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;text-wrap:balance}
+.msg{margin:0;font-size:clamp(29px,4.8vw,46px);text-wrap:balance}
+.q .two{width:100%}.two button{min-height:104px}.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three button{padding-inline:6px}
+.ok{background:#1d7a3e!important;color:#fff}
+.gone{display:none}.two:has(.gone){grid-template-columns:minmax(0,1fr)}
+.in:not(.tm) header{padding-bottom:12px}.tm header{min-height:42%;align-items:flex-start}.tm #clock{width:min(30vw,170px)}
+.dish{background:#fff1c9}.dish svg{display:block;width:100%;height:clamp(110px,24vh,230px)}
+.big{width:100%;height:clamp(150px,32vh,320px)}
+.ring{width:min(76vw,38vh,380px)}
+nav{display:flex;gap:8px;padding-top:18px}nav button{flex:1 1 auto;padding-inline:8px;min-height:60px;font-size:clamp(22px,3.4vw,29px);background:#e3eef5}
+nav .next{background:#12304a;color:#fff}
+@media(orientation:landscape) and (max-height:820px){.none{min-height:60px}.big{height:26vh}.q{gap:12px}.row{flex-direction:row}.row>*{flex:1}.row>.ring{flex:none}header{min-height:44%}body:not(.in) header{padding:16px 5vw 56px}body:not(.in) #land{width:132%}body:not(.in) #clock{width:32vh}}
+@media(max-width:600px){body:not(.in) header{padding-bottom:70px}nav{padding-top:10px}main{padding-block:12px 14px}}
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;touch-action:none}body *{touch-action:inherit}
+html.largo,.largo body{touch-action:pan-y}
+header,button *{pointer-events:none}
+@media(orientation:landscape) and (max-height:480px){.in header{padding-block:4px}.in:not(.tm) header{padding-bottom:4px}.in #dig{font-size:36px;margin:0}.in header>div{display:flex;align-items:baseline;gap:18px}.in #day{font-size:23px}.in #clock{width:50px}.tm header{min-height:36%}.tm header>div{display:block}.tm #clock{width:92px}
+main{padding:6px max(4vw,16px) 8px}nav{padding-top:6px}nav button{min-height:46px;font-size:23px;padding-block:4px}.q{gap:8px}h1{font-size:33px}.msg{font-size:28px}.two button{min-height:64px;font-size:27px;padding-block:6px}.dish svg{height:22vh}.none{min-height:46px;font-size:25px;padding-block:4px}.big{height:34vh}.ring{width:min(40vw,54vh)}}
+</style></head><body class="in">
+<header>
+<div><div id="dig"></div><p id="day"></p></div>
+<svg id="clock" viewBox="-100 -100 200 200" role="img" aria-label="Reloj"></svg>
+</header>
+<main id="m"></main>
+<script>{
+const $=i=>document.getElementById(i),B=document.body;
+const svg=(s,c='',v='0 0 200 140')=>`<svg class="${c}" viewBox="${v}" aria-hidden="true">${s}</svg>`;
+// Francés: respuesta, palabra en español, otra opción muy distinta
+const V=[['Bonjour','buenos días','Fromage'],['Merci','gracias','Chaussure'],['Maison','casa','Vélo'],['Soleil','sol','Table'],['Chat','gato','Fourchette'],['Fleur','flor','Poisson'],['Pain','pan','Chemise'],['Orange','naranja','Livre'],['Soupe','sopa','Cheval'],['Glace','helado','Tapis'],['Mer','mar','Chapeau'],['Montagne','montaña','Clé'],['Amour','amor','Bouteille']];
+let s={i:0,k:'',w:'sol'},said='',fr='';
+function tick(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),t=h+m/60;
+ const c=Math.cos(2*Math.PI*((d-new Date(d.getFullYear(),0,1))/864e5-172)/365),night=t<7.7-.9*c||t>19.8+2*c;
+ B.classList.toggle('night',night);
+ $('dig').textContent=h+':'+String(m).padStart(2,'0');
+ $('day').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+ let o='<g>'+Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M-9-80L0-99 9-80z" fill="var(--sun)"/>`).join('')+'</g><circle r="82" fill="var(--sun)"/><circle r="71" fill="#fff"/>';
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;o+=`<text x="${57*Math.sin(a)}" y="${6-57*Math.cos(a)}" text-anchor="middle" font-size="18" fill="#12304a">${i}</text>`}
+ o+=`<g stroke-linecap="round"><path d="M0 0V-32" stroke="#12304a" stroke-width="8" transform="rotate(${t%12*30})"/><path d="M0 0V-47" stroke="#d8432b" stroke-width="5" transform="rotate(${m*6})"/></g><circle r="6" fill="#12304a"/>`;
+ $('clock').innerHTML=o;}
+const btn=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
+const voice='speechSynthesis'in window;
+const nav=(a,t)=>`<nav>${btn('home','Inicio')}${voice?btn('voz','Escuchar'):''}${a?btn(a,t,'next'):''}</nav>`;
+function pick(ok,bad,flip){const b=[s.k=='ok'?btn('',ok,'ok'):btn('ok',ok),btn('bad',bad,s.k?'gone':'')];return`<div class="two">${flip?b[1]+b[0]:b[0]+b[1]}</div>`}
+function draw(){tick();let h='';fr='';
+const n=s.i%V.length,q=V[n],ok=s.k=='ok';const Q='¿Cómo se dice en francés '+q[1]+'?';said=ok?'':Q;fr=ok?q[0]:n%3==1?q[2]+'. '+q[0]:q[0]+'. '+q[2];
+  h=`<div class="q fija"><h1>${Q}</h1>${pick(q[0],q[2],n%3==1)}</div>`+nav();
+  // Al acertar no hay otra pantalla: se queda en verde un momento y pasa sola a la siguiente
+  if(ok){const i=s.i;setTimeout(()=>{if(s.i==i&&s.k=='ok'){s.i++;s.k='';last=performance.now();draw()}},1600)}
+ $('m').innerHTML=h;fit()}
+function hush(){if(voice)speechSynthesis.cancel()}
+// Solo responden los botones: ni menús, ni selección, ni zoom, ni arrastres.
+for(const n of['contextmenu','selectstart','dragstart','gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(!e.target.closest?.('button')&&!R0.classList.contains('largo'))e.preventDefault()},{passive:false});
+const R0=document.documentElement,fit=()=>R0.classList.toggle('largo',R0.scrollHeight>innerHeight+2);
+addEventListener('resize',fit);
+// Se actúa al levantar el dedo, aunque la pulsación sea larga; se ignoran los toques dobles por temblor.
+let last=0;
+const near=e=>{const b=e.target.closest?.('button');if(!b||performance.now()-last<450)return;last=performance.now();act(b)};
+$('m').addEventListener('pointerup',e=>{if(e.button<1)near(e)});
+$('m').addEventListener('click',e=>{if(!e.detail&&!e.pointerType)near(e)});
+const act=b=>{if(!b.dataset.a)return;const[a,x]=b.dataset.a.split('-');hush();
+ if(a=='voz'){for(const[x,l]of[[said.replace(/…/g,''),'es-ES'],[fr,'fr-FR']])if(x){const u=new SpeechSynthesisUtterance(x);u.lang=l;u.rate=.8;speechSynthesis.speak(u)}return}
+ if(a=='home'){location.href='index.html';return}
+ if(a=='ok')s.k='ok';if(a=='bad')s.k='pista';
+ if(a=='next'){s.i++;s.k=''}
+ draw();scrollTo(0,0)};
+draw();setInterval(tick,5000);
+}</script></body></html>
